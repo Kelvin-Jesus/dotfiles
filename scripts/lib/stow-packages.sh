@@ -10,6 +10,7 @@ common_stow_packages=(
   git
   mise
   nvim
+  rex
   starship
   tmux
   zed
