@@ -26,6 +26,16 @@ done
 mapping='{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":30064771129,"HIDKeyboardModifierMappingDst":30064771113},{"HIDKeyboardModifierMappingSrc":30064771296,"HIDKeyboardModifierMappingDst":30064771299},{"HIDKeyboardModifierMappingSrc":30064771299,"HIDKeyboardModifierMappingDst":30064771296},{"HIDKeyboardModifierMappingSrc":30064771300,"HIDKeyboardModifierMappingDst":30064771303},{"HIDKeyboardModifierMappingSrc":30064771303,"HIDKeyboardModifierMappingDst":30064771300}]}'
 plist="$HOME/Library/LaunchAgents/com.dotfiles.caps-to-escape.plist"
 
+# Remove per-keyboard modifier mappings from System Settings: stacking them with
+# the hidutil swap above cancels the Control/Command swap.
+while IFS= read -r key; do
+  [[ -n "$key" ]] || continue
+  run /usr/bin/defaults -currentHost delete -g "$key"
+done < <(
+  /usr/bin/defaults -currentHost read -g 2>/dev/null \
+    | /usr/bin/sed -n 's/^    "\(com\.apple\.keyboard\.modifiermapping\.[^"]*\)" =.*/\1/p'
+)
+
 run /usr/bin/hidutil property --set "$mapping"
 
 if [[ -f "$plist" || "$DRY_RUN" -eq 1 ]]; then
