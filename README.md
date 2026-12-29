@@ -55,7 +55,8 @@ oMLX, LearnHarness e INDEX 0. OpenBot e os jogos continuam manuais; o Kiri vem p
 ## Claude Code
 
 O pacote Stow `claude` (somente macOS) liga `~/.claude/settings.json`,
-`CLAUDE.md`, `RTK.md`, hooks e skills locais. O install também instala o
+`CLAUDE.md`, `RTK.md` e hooks. As skills ficam no repositório `skills`, clonado em
+`~/Developer/skills` e ligado por `link.sh`. O install também instala o
 [ai-memory](https://github.com/akitaonrails/ai-memory) usado pelos hooks,
 clona `claude-mods` em `~/Developer/personal-projects` e registra o MCP do
 ai-memory. Sessões, histórico, credenciais e skills sincronizadas do claude.ai
